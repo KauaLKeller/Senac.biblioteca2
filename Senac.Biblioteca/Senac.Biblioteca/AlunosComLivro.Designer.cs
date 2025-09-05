@@ -1,6 +1,6 @@
 ﻿namespace Senac.Biblioteca
 {
-    partial class LivrosDisponiveis
+    partial class AlunosComLivro
     {
         /// <summary>
         /// Required designer variable.
@@ -28,34 +28,53 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             comboBox1 = new ComboBox();
+            emprestimoBindingSource = new BindingSource(components);
+            usuarioBindingSource = new BindingSource(components);
+            ((System.ComponentModel.ISupportInitialize)emprestimoBindingSource).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)usuarioBindingSource).BeginInit();
             SuspendLayout();
             // 
             // comboBox1
             // 
+            comboBox1.DataSource = emprestimoBindingSource;
+            comboBox1.DropDownStyle = ComboBoxStyle.Simple;
             comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "Desventuras em Serie: Mau Começo", "Desventuras em Serie: A sala dos répteis", "Desventuras em Serie: O lago das sanguessugas", "Desventuras em Serie: Serraria Baixo-Astral", "Desventuras em Serie: O elevador ersatz", "Desventuras em Serie: A vila dos corvos", "Desventuras em Serie: Hospital Hostil", "Harry Potter e a pedra filosofal", "Harry Potter e a câmara secreta", "harry potter e o prisioneiro de azkaban", "Harry Potter e o Cálice de fogo", "Harry potter e a ordem da fenix", "Harry potter e o Enigma do príncipe", "Harry Potter e as relíquias da morte" });
-            comboBox1.Location = new Point(12, 12);
+            comboBox1.Location = new Point(28, 30);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(313, 33);
+            comboBox1.Size = new Size(336, 258);
             comboBox1.TabIndex = 0;
-            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged_1;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
-            // LivrosDisponiveis
+            // emprestimoBindingSource
+            // 
+            emprestimoBindingSource.DataSource = typeof(Emprestimo);
+            // 
+            // usuarioBindingSource
+            // 
+            usuarioBindingSource.DataSource = typeof(Usuario);
+            // 
+            // AlunosComLivro
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = Properties.Resources.png_capa1;
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(991, 801);
+            ClientSize = new Size(1308, 619);
             Controls.Add(comboBox1);
-            Name = "LivrosDisponiveis";
-            Text = "LivrosDisponiveis";
+            Name = "AlunosComLivro";
+            Text = "AlunosComLivro";
+            Load += AlunosComLivro_Load;
+            ((System.ComponentModel.ISupportInitialize)emprestimoBindingSource).EndInit();
+            ((System.ComponentModel.ISupportInitialize)usuarioBindingSource).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
         private ComboBox comboBox1;
+        private BindingSource usuarioBindingSource;
+        private BindingSource emprestimoBindingSource;
     }
 }

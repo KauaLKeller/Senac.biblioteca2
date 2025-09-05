@@ -54,7 +54,27 @@ namespace Senac.Biblioteca
 
         private void button1_Click(object sender, EventArgs e)
         {
-            AposLogin aposlogin = new AposLogin();
+
+            var isLogadoComSucesso = false;
+            Usuario usuario;
+            using (var db = new SenacBibliotecadb())
+            {
+                usuario = db.Usuarios.FirstOrDefault(user => user.Email == textBox3.Text && user.Senha == textBox2.Text);
+                if (usuario != null)
+                {
+                    MessageBox.Show("Login realizado com sucesso!", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    isLogadoComSucesso = true;
+                }
+                else
+                {
+                    MessageBox.Show("Email ou senha incorretos. Tente novamente.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                }
+            }
+
+            if (!isLogadoComSucesso) return;
+
+            AposLogin aposlogin = new AposLogin(usuario);
             aposlogin.Show();
             this.Hide();
         }
@@ -79,6 +99,16 @@ namespace Senac.Biblioteca
             CriarConta CriarConta = new CriarConta();
             CriarConta.Show();
             this.Hide();
+        }
+
+        private void textBox3_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

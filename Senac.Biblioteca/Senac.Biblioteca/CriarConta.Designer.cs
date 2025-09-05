@@ -1,4 +1,5 @@
-﻿namespace Senac.Biblioteca
+﻿
+namespace Senac.Biblioteca
 {
     partial class CriarConta
     {
@@ -35,12 +36,14 @@
             labelMatricula = new Label();
             labelNome = new Label();
             textBox2 = new TextBox();
-            textBox4 = new TextBox();
             labelEmail = new Label();
-            tabelCPF = new Label();
             pictureBox1 = new PictureBox();
             btnSalvar = new Button();
             button1 = new Button();
+            label2 = new Label();
+            comboBox1 = new ComboBox();
+            label3 = new Label();
+            textBox1 = new TextBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -59,32 +62,34 @@
             // textBox6
             // 
             textBox6.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            textBox6.Location = new Point(0, 567);
+            textBox6.Location = new Point(0, 495);
             textBox6.Margin = new Padding(5);
             textBox6.Name = "textBox6";
             textBox6.Size = new Size(816, 39);
             textBox6.TabIndex = 21;
+            textBox6.TextChanged += textBox6_TextChanged;
             // 
             // textBox5
             // 
             textBox5.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            textBox5.Location = new Point(0, 488);
+            textBox5.Location = new Point(0, 416);
             textBox5.Margin = new Padding(5);
             textBox5.Name = "textBox5";
             textBox5.Size = new Size(816, 39);
             textBox5.TabIndex = 20;
+            textBox5.TextChanged += textBox5_TextChanged;
             // 
             // labelMatricula
             // 
             labelMatricula.AutoSize = true;
             labelMatricula.BackColor = Color.Transparent;
             labelMatricula.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            labelMatricula.Location = new Point(3, 451);
+            labelMatricula.Location = new Point(3, 379);
             labelMatricula.Margin = new Padding(5, 0, 5, 0);
             labelMatricula.Name = "labelMatricula";
-            labelMatricula.Size = new Size(117, 32);
+            labelMatricula.Size = new Size(51, 32);
             labelMatricula.TabIndex = 19;
-            labelMatricula.Text = "Matricula";
+            labelMatricula.Text = "Cpf";
             // 
             // labelNome
             // 
@@ -106,40 +111,19 @@
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(816, 39);
             textBox2.TabIndex = 13;
-            // 
-            // textBox4
-            // 
-            textBox4.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            textBox4.Location = new Point(0, 407);
-            textBox4.Margin = new Padding(5);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(816, 39);
-            textBox4.TabIndex = 17;
-            textBox4.TextChanged += textBox4_TextChanged;
+            textBox2.TextChanged += textBox2_TextChanged;
             // 
             // labelEmail
             // 
             labelEmail.AutoSize = true;
             labelEmail.BackColor = Color.Transparent;
             labelEmail.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            labelEmail.Location = new Point(0, 530);
+            labelEmail.Location = new Point(0, 458);
             labelEmail.Margin = new Padding(5, 0, 5, 0);
             labelEmail.Name = "labelEmail";
             labelEmail.Size = new Size(72, 32);
             labelEmail.TabIndex = 14;
             labelEmail.Text = "Email";
-            // 
-            // tabelCPF
-            // 
-            tabelCPF.AutoSize = true;
-            tabelCPF.BackColor = Color.Transparent;
-            tabelCPF.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            tabelCPF.Location = new Point(0, 370);
-            tabelCPF.Margin = new Padding(5, 0, 5, 0);
-            tabelCPF.Name = "tabelCPF";
-            tabelCPF.Size = new Size(55, 32);
-            tabelCPF.TabIndex = 15;
-            tabelCPF.Text = "CPF";
             // 
             // pictureBox1
             // 
@@ -156,7 +140,7 @@
             // 
             btnSalvar.BackColor = Color.OrangeRed;
             btnSalvar.Font = new Font("Segoe UI", 14F);
-            btnSalvar.Location = new Point(0, 616);
+            btnSalvar.Location = new Point(0, 740);
             btnSalvar.Margin = new Padding(5);
             btnSalvar.Name = "btnSalvar";
             btnSalvar.Size = new Size(275, 95);
@@ -169,7 +153,7 @@
             // 
             button1.BackColor = Color.Transparent;
             button1.Font = new Font("Segoe UI", 14F);
-            button1.Location = new Point(0, 744);
+            button1.Location = new Point(0, 854);
             button1.Margin = new Padding(5);
             button1.Name = "button1";
             button1.Size = new Size(132, 46);
@@ -177,6 +161,48 @@
             button1.Text = "Cancelar";
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click_1;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = Color.Transparent;
+            label2.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
+            label2.Location = new Point(0, 638);
+            label2.Margin = new Padding(5, 0, 5, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(61, 32);
+            label2.TabIndex = 29;
+            label2.Text = "Tipo";
+            // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Items.AddRange(new object[] { "Aluno", "Admin" });
+            comboBox1.Location = new Point(0, 673);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(182, 33);
+            comboBox1.TabIndex = 30;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.BackColor = Color.Transparent;
+            label3.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
+            label3.Location = new Point(0, 539);
+            label3.Margin = new Padding(5, 0, 5, 0);
+            label3.Name = "label3";
+            label3.Size = new Size(78, 32);
+            label3.TabIndex = 31;
+            label3.Text = "senha";
+            // 
+            // textBox1
+            // 
+            textBox1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
+            textBox1.Location = new Point(0, 576);
+            textBox1.Margin = new Padding(5);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(816, 39);
+            textBox1.TabIndex = 32;
             // 
             // CriarConta
             // 
@@ -186,6 +212,10 @@
             BackgroundImage = Properties.Resources.png_capa1;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1285, 1048);
+            Controls.Add(textBox1);
+            Controls.Add(label3);
+            Controls.Add(comboBox1);
+            Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(button1);
             Controls.Add(btnSalvar);
@@ -193,9 +223,7 @@
             Controls.Add(pictureBox1);
             Controls.Add(textBox5);
             Controls.Add(textBox2);
-            Controls.Add(tabelCPF);
             Controls.Add(labelMatricula);
-            Controls.Add(textBox4);
             Controls.Add(labelEmail);
             Controls.Add(labelNome);
             Margin = new Padding(5);
@@ -203,7 +231,6 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "CriarConta";
             WindowState = FormWindowState.Maximized;
-            Load += CriarConta_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -213,14 +240,16 @@
         private Label label1;
         private TextBox textBox6;
         private TextBox textBox5;
-        private Label tabelCPF;
         private Label labelMatricula;
         private Label labelEmail;
         private Label labelNome;
-        private TextBox textBox4;
         private TextBox textBox2;
         private PictureBox pictureBox1;
         private Button btnSalvar;
         private Button button1;
+        private Label label2;
+        private ComboBox comboBox1;
+        private Label label3;
+        private TextBox textBox1;
     }
 }

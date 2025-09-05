@@ -29,21 +29,25 @@ namespace Senac.Biblioteca
 
         private void btnSalvar_Click(object sender, EventArgs e)
         {
-            if (btnSalvar_Click != null)
+            var usuario = new Usuario();
+            usuario.Nome = textBox2.Text;
+            usuario.Email = textBox6.Text;
+            usuario.Cpf = textBox5.Text;
+            usuario.Senha = textBox1.Text;
+            usuario.Tipo = comboBox1.Text;
+            try
             {
-                MessageBox.Show("Erro ao criar conta. Verifique os dados e tente novamente.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                using (var db = new SenacBibliotecadb())
+                {
+                    db.Usuarios.Add(usuario);
+                    db.SaveChanges();
+                    MessageBox.Show("Usuário salvo com sucesso");
+                }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Conta criada com sucesso!", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                AposLogin aposLogin = new AposLogin();
-                aposLogin.Show();
-                this.Close();
+                MessageBox.Show("Erro ao tentar salvar o usuário");
             }
-        }
-        private void CriarConta_Load(object sender, EventArgs e)
-        {
-
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -69,6 +73,21 @@ namespace Senac.Biblioteca
         }
 
         private void textBox4_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox5_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox6_TextChanged(object sender, EventArgs e)
         {
 
         }

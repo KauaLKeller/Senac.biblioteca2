@@ -1,23 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using Senac.Biblioteca;
 
-namespace Senac.Biblioteca
+public class SenacBibliotecadb : DbContext
 {
-    public class SenacBibliotecadb:DbContext
+    public DbSet<Livro> Livros { get; set; }
+    public DbSet<Usuario> Usuarios { get; set; }
+
+    public DbSet<Emprestimo>  Emprestimos { get; set; }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-
-        public DbSet<Login> Login { get; set; }
-        public DbSet<LivrosDisponiveis> Livros { get; set; }
-        public DbSet<AposLogin> AposLogin { get; set; }
-        public DbSet<CriarConta> CriarConta { get; set; }
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseMySql("Server=(localdb)\\mssqllocaldb;Database=SenacBibliotecaDB;Trusted_Connection=True;");
+            optionsBuilder.UseMySql(
+                "server=localhost;database=biblioteca;user=root;password=",
+                new MySqlServerVersion(new Version(8, 0, 29)) // ajuste a versão do seu MySQL
+            );
         }
     }
 }

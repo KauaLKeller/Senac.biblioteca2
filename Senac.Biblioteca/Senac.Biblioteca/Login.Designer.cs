@@ -112,8 +112,9 @@
             textBox3.Location = new Point(13, 323);
             textBox3.Margin = new Padding(4, 5, 4, 5);
             textBox3.Name = "textBox3";
-            textBox3.Size = new Size(650, 45);
+            textBox3.Size = new Size(668, 45);
             textBox3.TabIndex = 5;
+            textBox3.TextChanged += textBox3_TextChanged;
             // 
             // btnSalvar
             // 
@@ -133,10 +134,10 @@
             pictureBox1.BackColor = Color.FromArgb(247, 181, 6);
             pictureBox1.BackgroundImage = Properties.Resources.png_capa;
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(1, 1);
+            pictureBox1.Location = new Point(1, 14);
             pictureBox1.Margin = new Padding(4, 5, 4, 5);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(504, 135);
+            pictureBox1.Size = new Size(483, 132);
             pictureBox1.TabIndex = 15;
             pictureBox1.TabStop = false;
             pictureBox1.Click += pictureBox1_Click;
